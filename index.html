@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Explorer | Dashboard ETL</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <!-- PapaParse for CSV -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar de Filtros -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i data-lucide="bar-chart-3"></i>
+                <span>DataEngine<strong>ETL</strong></span>
+            </div>
+
+            <div class="filter-group">
+                <label for="search-input">Buscar Colaborador</label>
+                <div class="input-wrapper">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-input" placeholder="Nome ou RE...">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-empresa">Filtrar por Empresa</label>
+                <select id="filter-empresa">
+                    <option value="all">Todas as Linhas</option>
+                    <option value="Linha 4">Linha 4</option>
+                    <option value="Linhas 8 e 9">Linhas 8 e 9</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Performance Mínima (%)</label>
+                <input type="range" id="filter-perf" min="0" max="100" value="0">
+                <div class="range-values">
+                    <span>0%</span>
+                    <span id="perf-val">0%</span>
+                </div>
+            </div>
+
+            <div class="etl-actions">
+                <button id="upload-trigger" class="btn-primary">
+                    <i data-lucide="upload-cloud"></i>
+                    Carregar Nova Base
+                </button>
+                <input type="file" id="file-input" hidden accept=".csv,.json">
+            </div>
+
+            <div class="status-panel glass">
+                <p>Status: <span id="status-text" class="online">Pronto para processar</span></p>
+                <p>Registros: <span id="count-text">0</span></p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="top-bar">
+                <h1>Dashboard de Performance</h1>
+                <div class="current-date" id="date-display">Abril, 2026</div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card glass">
+                    <div class="stat-header">
+                        <span class="label">Média Geral</span>
+                        <i data-lucide="trending-up" class="icon-green"></i>
+                    </div>
+                    <div class="value" id="avg-total">0.0</div>
+                    <div class="desc">Pontuação média da base</div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-header">
+                        <span class="label">Top Performance</span>
+                        <i data-lucide="award" class="icon-gold"></i>
+                    </div>
+                    <div class="value" id="top-colab">-</div>
+                    <div class="desc" id="top-val">0 pts</div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-header">
+                        <span class="label">Empresa Líder</span>
+                        <i data-lucide="users" class="icon-blue"></i>
+                    </div>
+                    <div class="value" id="leader-empresa">-</div>
+                    <div class="desc" id="leader-avg">0.0 média</div>
+                </div>
+            </section>
+
+            <section class="charts-grid">
+                <div class="chart-container glass tall">
+                    <h3>Performance por Colaborador</h3>
+                    <div id="bar-chart"></div>
+                </div>
+                <div class="chart-sub-grid">
+                    <div class="chart-container glass">
+                        <h3>Distribuição por Empresa</h3>
+                        <div id="pie-chart"></div>
+                    </div>
+                    <div class="chart-container glass">
+                        <h3>Análise de Competências (Radar)</h3>
+                        <div id="radar-chart"></div>
+                        <p class="chart-hint">Selecione um colaborador no gráfico de barras</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-section glass">
+                <div class="table-header">
+                    <h3>Dados Tratados</h3>
+                    <button class="btn-secondary" id="export-btn">
+                        <i data-lucide="download"></i> Exportar JSON
+                    </button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="data-table">
+                        <thead>
+                            <tr>
+                                <th>Colaborador</th>
+                                <th>RE</th>
+                                <th>Empresa</th>
+                                <th>EB %</th>
+                                <th>FC %</th>
+                                <th>IF %</th>
+                                <th>CLP %</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

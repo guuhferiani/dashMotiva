@@ -1,0 +1,12 @@
+[
+    { "nome": "CARLOS OLIVEIRA", "re": "11-12345", "empresa": "Linha 4", "eb": 85.5, "fc": 70.0, "if": 90.0, "clp": 65.0, "total": 31 },
+    { "nome": "MARIA SILVA", "re": "22-67890", "empresa": "Linhas 8 e 9", "eb": 92.0, "fc": 88.5, "if": 45.0, "clp": 78.0, "total": 30 },
+    { "nome": "JOÃO SANTOS", "re": "33-11223", "empresa": "Linha 4", "eb": 55.0, "fc": 60.5, "if": 10.0, "clp": 40.0, "total": 16 },
+    { "nome": "ANA COSTA", "re": "44-44556", "empresa": "Linhas 8 e 9", "eb": 100.0, "fc": 95.0, "if": 85.0, "clp": 90.0, "total": 37 },
+    { "nome": "PEDRO SOUZA", "re": "55-99887", "empresa": "Linha 4", "eb": 72.5, "fc": 50.0, "if": 0.0, "clp": 30.0, "total": 15 },
+    { "nome": "JULIANA LIMA", "re": "66-77665", "empresa": "Linhas 8 e 9", "eb": 81.8, "fc": 85.7, "if": 42.9, "clp": 42.9, "total": 27 },
+    { "nome": "RICARDO ROCHA", "re": "77-33445", "empresa": "Linha 4", "eb": 63.6, "fc": 78.6, "if": 71.4, "clp": 57.1, "total": 23 },
+    { "nome": "FERNANDA ALVES", "re": "88-55221", "empresa": "Linhas 8 e 9", "eb": 10.0, "fc": 15.0, "if": 5.0, "clp": 12.0, "total": 5 },
+    { "nome": "GABRIEL MARTINS", "re": "99-11100", "empresa": "Linha 4", "eb": 90.9, "fc": 57.1, "if": 28.6, "clp": 57.1, "total": 24 },
+    { "nome": "LUCAS FERREIRA", "re": "00-00998", "empresa": "Linhas 8 e 9", "eb": 72.7, "fc": 57.1, "if": 57.1, "clp": 71.4, "total": 25 }
+]
